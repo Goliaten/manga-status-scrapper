@@ -1,13 +1,15 @@
 from abc import ABC, abstractmethod
-from typing import Any
+from typing import Any, Tuple, TypeVarTuple, Unpack
 
 from source.DB import BaseDBManager
 from source.data_classes import ScrapingInstance
 
 
 class BasicScrapper(ABC):
+    Ts = TypeVarTuple("Ts")
+
     @abstractmethod
-    def scrape(self, url: str) -> Any:
+    def scrape(self, url: str) -> Tuple[bool, str, Unpack[Ts]]:
         raise NotImplementedError
 
     @abstractmethod
